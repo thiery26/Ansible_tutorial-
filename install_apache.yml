@@ -1,0 +1,17 @@
+---
+
+- name: Install and configure apache
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install and configure apache
+      ansible.builtin.dnf:
+        name: httpd
+        state: present
+
+    - name: start and enable apache
+      ansible.builtin.service:
+       name: httpd
+       state: started 
+       enabled: true

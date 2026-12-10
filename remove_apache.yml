@@ -1,0 +1,17 @@
+---
+- name: Remove Apache
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Stop and disable Apache
+      ansible.builtin.service:
+        name: httpd
+        state: stopped
+        enabled: false
+
+    - name: Uninstall Apache
+      ansible.builtin.dnf:
+        name: httpd
+        state: absent
+
