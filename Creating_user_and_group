@@ -1,0 +1,33 @@
+
+---
+- name: creating user and group
+  hosts: all
+  become: true
+
+  tasks:
+    - name: creating admin group
+      ansible.builtin.group:
+        name: admin
+        state: present
+
+    - name: creating developers group
+      ansible.builtin.group:
+        name: developers
+        state: present
+
+    - name: create user tkoungwe
+      ansible.builtin.user:
+        name: tkoungwe
+        comment: "Thiery Koungwe"
+        uid: 1040
+        group: admin
+        state: present
+
+    - name: create consultant james18
+      ansible.builtin.user:
+        name: james18
+        shell: /bin/zsh
+        groups: developers
+        expires: 1422403387
+        state: present
+
