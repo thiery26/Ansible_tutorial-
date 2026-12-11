@@ -1,0 +1,23 @@
+---
+- name: Manage files and directories
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create documents directory
+      ansible.builtin.file:
+        path: /opt/ansible-lab/documents
+        state: directory
+        mode: '0755'
+
+    - name: Create logs directory
+      ansible.builtin.file:
+        path: /opt/ansible-lab/logs
+        state: directory
+        mode: '0755'
+
+    - name: Create backups directory
+      ansible.builtin.file:
+        path: /opt/ansible-lab/backups
+        state: directory
+        mode: '0755'
