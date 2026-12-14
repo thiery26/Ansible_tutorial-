@@ -1,0 +1,34 @@
+--- 
+  - name: managing files and backup
+  - hosts: all
+  - become: true
+  - tasks:
+
+      - name: Create a directory if it does not exist
+        ansible.builtin.file:
+          path: /opt/company
+          state: directory
+          mode: '0755'
+
+      
+      - name: Create a directory if it does not exist
+        ansible.builtin.file:
+          path: /opt/company/documents
+          state: directory
+          mode: '0755'
+ 
+       
+      - name: Create a directory if it does not exist
+        ansible.builtin.file:
+          path: /opt/company/scripts
+          state: directory
+          mode: '0755'
+ 
+
+       
+      - name: Create a directory if it does not exist
+        ansible.builtin.file:
+          path: /opt/company/logs
+          state: directory
+          mode: '0755'
+
